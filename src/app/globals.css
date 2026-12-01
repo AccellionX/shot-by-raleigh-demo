@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #f6f1e8;
+  --ivory-deep: #efe8dc;
+  --linen: #e8dfd2;
+  --mist: #d7e0e6;
+  --dusty-blue: #9bb0bf;
+  --dusty-blue-deep: #7e94a4;
+  --sage: #a2ae4c;
+  --sage-deep: #8a9540;
+  --slate: #5e6a72;
+  --charcoal: #2c3135;
+  --ink: #1c2023;
+  --soft-white: #fbf8f3;
+  --blush: #e9dfd8;
+
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+
+  --section-y: clamp(4.5rem, 10vw, 9rem);
+  --gutter: clamp(1.25rem, 4.2vw, 3.75rem);
+  --content: 74rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-linen: var(--linen);
+  --color-mist: var(--mist);
+  --color-dusty: var(--dusty-blue);
+  --color-dusty-deep: var(--dusty-blue-deep);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-slate: var(--slate);
+  --color-charcoal: var(--charcoal);
+  --color-ink: var(--ink);
+  --color-soft-white: var(--soft-white);
+  --color-blush: var(--blush);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Georgia, serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--dusty-blue) 45%, white);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.font-display {
+  font-family: var(--font-display), "Times New Roman", serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+.font-ui {
+  font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-body), Georgia, serif;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+  background-image: url("/images/grain.png");
+  background-size: 280px 280px;
+  background-repeat: repeat;
+}
+
+.editorial-rule {
+  height: 1px;
+  width: 100%;
+  background: color-mix(in srgb, var(--slate) 28%, transparent);
+}
+
+.soft-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  color: var(--charcoal);
+  transition: color 0.35s ease;
+}
+
+.soft-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.3rem;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.55;
+}
+
+.soft-link:hover {
+  color: var(--sage-deep);
+}
+
+.soft-link:hover::after {
+  transform: scaleX(1);
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--linen);
+}
+
+.photo-frame--bordered {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--charcoal) 18%, transparent);
+}
+
+.photo-frame img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.photo-frame:hover img {
+  transform: scale(1.035);
+}
+
+@keyframes hero-enter {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  /* Transform only — never hide hero content with opacity */
+  animation: hero-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.hero-enter-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.hero-enter-delay-3 {
+  animation-delay: 0.32s;
+}
+
+.hero-enter-delay-4 {
+  animation-delay: 0.42s;
+}
+
+/* Always readable — only a gentle lift when activated */
+.reveal-safe {
+  opacity: 1;
+  transform: translateY(12px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-safe-in {
+  transform: translateY(0);
+}
+
+
+@keyframes note-swap {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.note-swap {
+  animation: note-swap 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .photo-frame img,
+  .soft-link::after,
+  .reveal-safe {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .hero-enter,
+  .note-swap {
+    animation: none !important;
+    transform: none !important;
+  }
+}

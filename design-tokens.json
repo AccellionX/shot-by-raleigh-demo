@@ -1,0 +1,121 @@
+{
+  "$schema": "Shot By Raleigh design tokens for Showit / design handoff",
+  "brand": {
+    "name": "Shot By Raleigh",
+    "location": "Milledgeville, Georgia",
+    "email": "shotbyraleigh@gmail.com",
+    "instagram": "@shotbyraleigh",
+    "tagline": "For all the quiet, once-in-a-lifetime moments"
+  },
+  "colors": {
+    "ivory": "#F6F1E8",
+    "ivoryDeep": "#EFE8DC",
+    "linen": "#E8DFD2",
+    "mist": "#D7E0E6",
+    "dustyBlue": "#9BB0BF",
+    "dustyBlueDeep": "#7E94A4",
+    "sage": "#A2AE4C",
+    "sageDeep": "#8A9540",
+    "slate": "#5E6A72",
+    "charcoal": "#2C3135",
+    "ink": "#1C2023",
+    "softWhite": "#FBF8F3",
+    "blushWash": "#E9DFD8"
+  },
+  "typography": {
+    "display": {
+      "family": "Cormorant Garamond",
+      "weights": [300, 400, 500, 600],
+      "fallback": "Georgia, serif",
+      "usage": "Headlines, brand wordmark, pull quotes"
+    },
+    "script": {
+      "family": "Pinyon Script",
+      "weights": [400],
+      "fallback": "cursive",
+      "usage": "Handwritten accents, captions, emotional emphasis — sparingly"
+    },
+    "body": {
+      "family": "Source Serif 4",
+      "weights": [300, 400, 500],
+      "fallback": "Georgia, serif",
+      "usage": "Long-form copy, about text, testimonial bodies"
+    },
+    "ui": {
+      "family": "Jost",
+      "weights": [300, 400, 500],
+      "fallback": "system-ui, sans-serif",
+      "usage": "Nav, eyebrows, buttons — uppercase, tracked ~0.18–0.28em"
+    }
+  },
+  "spacing": {
+    "sectionY": "clamp(4.5rem, 10vw, 9rem)",
+    "gutter": "clamp(1.25rem, 4.2vw, 3.75rem)",
+    "contentMax": "74rem"
+  },
+  "motion": {
+    "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "fadeDuration": "0.9s",
+    "photoHoverScale": 1.035,
+    "principles": [
+      "Prefer fade + soft rise over bounce",
+      "Respect prefers-reduced-motion",
+      "Never animate more than 2–3 elements competing at once"
+    ]
+  },
+  "logos": {
+    "sage": "/images/logo-sage.png",
+    "black": "/images/logo-black.png",
+    "white": "/images/logo-white.png",
+    "usage": "Sage on ivory UI; white on dusty-blue Quiet Archive; black optional for print/light grounds"
+  },
+  "inspirationRefs": [
+    "Emilie Eleanor Photo — numbered experience strip, polaroid frames, mist blue band",
+    "Julia Holmes — crest-forward branding, generous whitespace, editorial scrapbook layers"
+  ],
+  "components": [
+    {
+      "name": "Header",
+      "notes": "Centered crest + wordmark; split nav; soft blur on scroll"
+    },
+    {
+      "name": "Hero",
+      "notes": "Asymmetric layered photo collage left; brand-led typography right"
+    },
+    {
+      "name": "Manifesto",
+      "notes": "Two-column editorial intro with script accent phrase"
+    },
+    {
+      "name": "GalleryCollage",
+      "notes": "12-column irregular photo mosaic, no cards"
+    },
+    {
+      "name": "About",
+      "notes": "Tilted portrait + long-form bio"
+    },
+    {
+      "name": "QuietArchive",
+      "notes": "Signature dusty-blue section; alternating photo + handwritten notes"
+    },
+    {
+      "name": "Testimonials",
+      "notes": "Photo-led love notes with tabbed selection"
+    },
+    {
+      "name": "Inquire",
+      "notes": "Soft CTA, no sales urgency; mailto + Instagram"
+    },
+    {
+      "name": "SoftLink",
+      "notes": "Tracked uppercase link with expanding underline + arrow"
+    }
+  ],
+  "showitTips": [
+    "Recreate collage with overlapping galleries and slight CSS rotations (±2–4deg)",
+    "Use background color blocks (ivory / ivoryDeep / dustyBlueDeep) instead of cards",
+    "Keep film grain as a fixed, low-opacity repeating PNG overlay",
+    "Map SoftLink to a text link + thin bottom border animation",
+    "Quiet Archive works as stacked canvas rows with alternating alignments"
+  ]
+}
